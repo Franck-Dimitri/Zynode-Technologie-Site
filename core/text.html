@@ -1,0 +1,105 @@
+<section id="acceuil" class="pt-24 min-h-screen px-6 lg:px-32 py-16 bg-[#0f0f0f] relative overflow-hidden font-poppins">
+
+    <svg class="absolute bottom-30 right-20 w-40 h-40 text-gray-100 opacity-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(3px);">
+        <rect width="100" height="100" rx="20" fill="currentColor" />
+      </svg>
+      <svg class="absolute top-10 right-40 w-80 h-80 text-gray-700 opacity-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(20px);">
+        <rect width="100" height="100" rx="20" fill="currentColor" />
+      </svg>
+      <svg class="absolute bottom-50 right-0 w-40 h-40 text-pink-400 opacity-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(5px);">
+        <rect width="100" height="100" rx="20" fill="currentColor" />
+      </svg>
+    
+      <svg class="absolute top-30 left-20 w-40 h-40 text-gray-100 opacity-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(3px);">
+        <rect width="100" height="100" rx="20" fill="currentColor" />
+      </svg>
+      <svg class="absolute bottom-10 left-40 w-80 h-80 text-gray-700 opacity-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(20px);">
+        <rect width="100" height="100" rx="20" fill="currentColor" />
+      </svg>
+      <svg class="absolute top-50 left-0 w-40 h-40 text-pink-400 opacity-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(5px);">
+        <rect width="100" height="100" rx="20" fill="currentColor" />
+      </svg>
+    
+
+    <!-- Motifs techno en fond (idem) -->
+    <div class="absolute inset-0 -z-10 pointer-events-none">
+      <!-- tes SVG de motifs -->
+    </div>
+  
+    <!-- Container principal avec flex adaptatif -->
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center min-h-[75vh] gap-16">
+  
+      <!-- Texte à gauche (ou en haut sur mobile) -->
+      <div class="flex-1 flex flex-col justify-center max-w-lg text-white">
+        <h1 class="text-5xl sm:text-6xl font-extrabold leading-tight tracking-tight mb-4">Zynode Technologies</h1>
+        <p class="text-2xl text-purple-400 font-semibold mb-6">🚀 Connect the Future</p>
+        <p class="text-lg sm:text-xl leading-relaxed mb-8 text-gray-300">
+          Nous concrétisons vos idées avec des solutions digitales innovantes :
+          <span class="text-purple-400 font-medium">design graphique</span>,
+          <span class="text-purple-400 font-medium">développement web/mobile</span>,
+          <span class="text-purple-400 font-medium">marketing digital</span>,
+          motion design et bien plus encore.
+        </p>
+        <a href="#contact" class="inline-block bg-purple-600 hover:bg-purple-700 text-white px-7 py-3 rounded-full font-semibold shadow-lg transition transform hover:scale-105">
+          Demandez un devis gratuit
+        </a>
+      </div>
+  
+      <!-- Image qui suit le texte sur mobile -->
+      <div class="flex-1 relative flex justify-center items-start mt-12 md:mt-0">
+  
+        <!-- SVG organique rose semi-transparent -->
+        <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg"
+             class="absolute top-0 right-0 w-[28rem] h-[28rem] text-purple-400 opacity-30 drop-shadow-2xl pointer-events-none select-none"
+             fill="currentColor">
+          <path d="M437,312.5Q369,375,291,408Q213,441,146,388Q79,335,65,242.5Q51,150,130.5,100.5Q210,51,292,87.5Q374,124,436,187Q498,250,437,312.5Z" />
+        </svg>
+  
+        <!-- Image qui dépasse vers le haut -->
+        <img src="{% static 'img/hero_img.png' %}"
+             alt="Illustration digitale"
+             class="relative w-full max-w-md -mt-24 rounded-3xl shadow-2xl border border-purple-300" />
+      </div>
+  
+    </div>
+  
+    <!-- Mini Footer défilant EN FLUX NORMAL (pas absolute) -->
+    <div class="mt-12 w-full bg-purple-900 py-3 overflow-hidden z-20">
+      <div class="whitespace-nowrap animate-marquee flex gap-16 items-center text-white text-sm sm:text-base font-semibold tracking-wide px-6">
+  
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0v-4a2 2 0 012-2h4a2 2 0 012 2v4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Zynode Technologies — Expertise digitale</span>
+        </div>
+  
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24"><path d="M9.75 17L15 12 9.75 7v10z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Solutions web & mobile</span>
+        </div>
+  
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m2-4h.01M12 20a8 8 0 100-16 8 8 0 000 16z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Innovation & Design</span>
+        </div>
+  
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24"><path d="M3 3v18h18" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 14l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Marketing & Croissance</span>
+        </div>
+  
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24"><path d="M11 17a1.5 1.5 0 01-1.493-1.356L9.5 15.5a1.5 1.5 0 011.493-1.356L11 14h2a1.5 1.5 0 01.117 2.993L13 17h-2zM11 7a1.5 1.5 0 01-1.493-1.356L9.5 5.5a1.5 1.5 0 011.493-1.356L11 4h2a1.5 1.5 0 01.117 2.993L13 7h-2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Intelligence créative</span>
+        </div>
+  
+      </div>
+    </div>
+  
+  </section>
+  

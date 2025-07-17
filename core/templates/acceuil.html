@@ -1,0 +1,806 @@
+<!-- templates/home.html -->
+{% extends 'base.html' %}
+{% load static %}
+{% load form_filters %}
+
+
+{% block content %}
+<section id="acceuil" class=" pt-24 min-h-screen px-6 lg:px-32 py-16 bg-[#0f0f0f] relative overflow-hidden">
+
+    <svg class="absolute bottom-30 right-20 w-40 h-40 text-gray-100 opacity-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(3px);">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+    <svg class="absolute top-10 right-40 w-80 h-80 text-gray-700 opacity-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(20px);">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+    <svg class="absolute bottom-50 right-0 w-40 h-40 text-pink-400 opacity-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(5px);">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+  
+    <svg class="absolute top-30 left-20 w-40 h-40 text-gray-100 opacity-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(3px);">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+    <svg class="absolute bottom-10 left-40 w-80 h-80 text-gray-700 opacity-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(20px);">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+    <svg class="absolute top-50 left-0 w-40 h-40 text-pink-400 opacity-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(5px);">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+  
+
+  <!-- Motifs techno en fond (idem) -->
+  <div class="absolute inset-0 -z-10 pointer-events-none">
+    <!-- tes SVG de motifs -->
+  </div>
+
+  <!-- Container principal avec flex adaptatif -->
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center min-h-[75vh] gap-16">
+
+    <!-- Texte à gauche (ou en haut sur mobile) -->
+    <div class="flex-1 flex flex-col justify-center max-w-lg text-white">
+      <h1 class="text-5xl sm:text-6xl font-extrabold leading-tight tracking-tight mb-4">Zynode Technologies</h1>
+      <p class="text-2xl text-purple-400 font-semibold mb-6">Connect the Future</p>
+      <p class="text-lg sm:text-xl leading-relaxed mb-8 text-gray-300">
+        Nous concrétisons vos idées avec des solutions digitales innovantes :
+        <span class="text-purple-400 font-medium">design graphique</span>,
+        <span class="text-purple-400 font-medium">développement web/mobile</span>,
+        <span class="text-purple-400 font-medium">marketing digital</span>,
+        motion design et bien plus encore.
+      </p>
+      <a href="#contact" 
+        class="inline-block w-max bg-purple-600 hover:bg-purple-700 text-white px-5 py-3 rounded-full font-semibold shadow-lg transition transform hover:scale-105">
+        Demandez un devis gratuit
+</a>
+
+    </div>
+
+    <!-- Image qui suit le texte sur mobile -->
+    <div class="flex-1 relative flex justify-center items-start mt-12 md:mt-0">
+
+      <!-- SVG organique rose semi-transparent -->
+      <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg"
+           class="absolute top-0 right-0 w-[35rem] h-[35rem] text-purple-400 opacity-20 drop-shadow-2xl pointer-events-none select-none"
+           fill="currentColor"  style="filter: blur(60px)">
+        <path d="M437,312.5Q369,375,291,408Q213,441,146,388Q79,335,65,242.5Q51,150,130.5,100.5Q210,51,292,87.5Q374,124,436,187Q498,250,437,312.5Z" />
+      </svg>
+
+      <!-- Image qui dépasse vers le haut -->
+      <img src="{% static 'img/hero_img.png' %}"
+           alt="Illustration digitale"
+           class="relative w-full max-w-md -mt-24 rounded-3xl shadow-2xl border border-purple-300" />
+    </div>
+
+  </div>
+
+  <!-- Mini Footer défilant EN FLUX NORMAL (pas absolute) -->
+  <div class="mt-12 w-full bg-purple-900 py-3 overflow-hidden z-20">
+    <div class="whitespace-nowrap animate-marquee flex gap-16 items-center text-white text-sm sm:text-base font-semibold tracking-wide px-6">
+
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0v-4a2 2 0 012-2h4a2 2 0 012 2v4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Zynode Technologies — Expertise digitale</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24"><path d="M9.75 17L15 12 9.75 7v10z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Solutions web & mobile</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m2-4h.01M12 20a8 8 0 100-16 8 8 0 000 16z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Innovation & Design</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24"><path d="M3 3v18h18" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 14l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Marketing & Croissance</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2"
+          viewBox="0 0 24 24"><path d="M11 17a1.5 1.5 0 01-1.493-1.356L9.5 15.5a1.5 1.5 0 011.493-1.356L11 14h2a1.5 1.5 0 01.117 2.993L13 17h-2zM11 7a1.5 1.5 0 01-1.493-1.356L9.5 5.5a1.5 1.5 0 011.493-1.356L11 4h2a1.5 1.5 0 01.117 2.993L13 7h-2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Intelligence créative</span>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<style>
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+</style>
+
+
+<style>
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out both;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeIn 0.8s ease-out both;
+  }
+
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+</style>
+
+
+<!-- SECTION SERVICES MODERNE -->      <a href="#contact" class="bg-indigo-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-indigo-800 transition">Demandez un devis</a>
+
+<section id="services" class="relative bg-gradient-to-br from-purple-50 via-white to-purple-100 py-24 px-6 overflow-hidden">
+
+  <!-- Motifs SVG d'arrière-plan -->
+  <svg class="absolute top-150 left-20 w-150 h-32 text-purple-400 opacity-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(5px);">
+    <circle cx="50" cy="50" r="50" fill="currentColor" />
+  </svg>
+  <svg class="absolute bottom-10 right-20 w-40 h-40 text-gray-500 opacity-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(3px);">
+    <rect width="100" height="100" rx="20" fill="currentColor" />
+  </svg>
+  <svg class="absolute top-10 right-40 w-80 h-80 text-gray-700 opacity-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(20px);">
+    <rect width="100" height="100" rx="20" fill="currentColor" />
+  </svg>
+  <svg class="absolute bottom-30 right-0 w-40 h-40 text-pink-400 opacity-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(5px);">
+    <rect width="100" height="100" rx="20" fill="currentColor" />
+  </svg>
+  <svg class="absolute top-20 legft-40 w-30 h-30 text-red-100 opacity-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: blur(4px);">
+    <rect width="100" height="100" rx="20" fill="currentColor" />
+  </svg>
+
+
+  <!-- Titre principal -->
+  <div class="max-w-7xl mx-auto text-center">
+    <h2 class="text-4xl md:text-5xl font-bold text-purple-900 mb-4">Transformez vos idées en succès digital</h2>
+    <p class="text-gray-700 text-lg mb-12 max-w-3xl mx-auto">Nos experts allient créativité, technologie et stratégie pour faire passer votre entreprise au niveau supérieur. Découvrez nos solutions modernes et personnalisées.</p>
+  </div>
+
+  <!-- Cartes de services -->
+  <div class="grid md:grid-cols-3 gap-14 max-w-6xl mx-auto px-4">
+
+    <!-- Service Item Template -->
+    <div class="relative bg-white rounded-2xl pt-16 p-6 shadow-xl hover:scale-105 transition duration-300 text-center">
+      <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-white p-3 rounded-full shadow-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-framer-icon lucide-framer"><path d="M5 16V9h14V2H5l14 14h-7m-7 0 7 7v-7m-7 0h7"/></svg>
+      </div>
+      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=400&q=80" alt="Design Graphique" class="w-full h-40 object-cover rounded-lg mb-4">
+      <h3 class="text-xl font-bold text-gray-900 mb-2">Design Graphique</h3>
+      <p class="text-gray-600 text-sm mb-4">Création de logos, branding, UI/UX, flyers et identité visuelle captivante.</p>
+      <a href="#contact" class="bg-purple-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-purple-800 transition">Demandez un devis</a>
+
+    </div>
+
+    <div class="relative bg-white rounded-2xl pt-16 p-6 shadow-xl hover:scale-105 transition duration-300 text-center">
+      <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-white p-3 rounded-full shadow-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-server-cog-icon lucide-server-cog"><path d="m10.852 14.772-.383.923"/><path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923"/><path d="m13.148 9.228.383-.923"/><path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544"/><path d="m14.772 10.852.923-.383"/><path d="m14.772 13.148.923.383"/><path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5"/><path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5"/><path d="M6 18h.01"/><path d="M6 6h.01"/><path d="m9.228 10.852-.923-.383"/><path d="m9.228 13.148-.923.383"/></svg>
+      </div>
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=400&q=80" alt="Développement Web" class="w-full h-40 object-cover rounded-lg mb-4">
+      <h3 class="text-xl font-bold text-gray-900 mb-2">Développement Web</h3>
+      <p class="text-gray-600 text-sm mb-4">Sites web sur-mesure, performants et sécurisés adaptés à votre marque.</p>
+      <a href="#contact" class="bg-indigo-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-indigo-800 transition">Demandez un devis</a>
+      <a href="{% url 'dev_web' %}" class="bg-indigo-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-indigo-800 transition">Demandez un devis</a>
+
+    </div>
+
+    <div class="relative bg-white rounded-2xl pt-16 p-6 shadow-xl hover:scale-105 transition duration-300 text-center">
+      <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-white p-3 rounded-full shadow-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tablet-smartphone-icon lucide-tablet-smartphone"><rect width="10" height="14" x="3" y="8" rx="2"/><path d="M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-2.4"/><path d="M8 18h.01"/></svg>
+      </div>
+      <img src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=400&q=80" alt="Développement Mobile" class="w-full h-40 object-cover rounded-lg mb-4">
+      <h3 class="text-xl font-bold text-gray-900 mb-2">Développement Mobile</h3>
+      <p class="text-gray-600 text-sm mb-4">Apps Android/iOS intuitives, modernes et optimisées pour tous les usages.</p>
+      <a href="#contact" class="bg-pink-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-pink-800 transition">Demandez un devis</a>
+    </div>
+
+    <div class="relative bg-white rounded-2xl pt-16 p-6 shadow-xl hover:scale-105 transition duration-300 text-center">
+      <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-white p-3 rounded-full shadow-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-no-axes-combined-icon lucide-chart-no-axes-combined"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg>
+      </div>
+      <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=400&q=80" alt="Marketing Digital" class="w-full h-40 object-cover rounded-lg mb-4">
+      <h3 class="text-xl font-bold text-gray-900 mb-2">Marketing Digital</h3>
+      <p class="text-gray-600 text-sm mb-4">SEO, réseaux sociaux, publicité digitale et stratégies de conversion.</p>
+      <a href="#contact" class="bg-emerald-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-emerald-800 transition">Demandez un devis</a>
+    </div>
+
+    <div class="relative bg-white rounded-2xl pt-16 p-6 shadow-xl hover:scale-105 transition duration-300 text-center">
+      <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-white p-3 rounded-full shadow-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tv-minimal-play-icon lucide-tv-minimal-play"><path d="M10 7.75a.75.75 0 0 1 1.142-.638l3.664 2.249a.75.75 0 0 1 0 1.278l-3.664 2.25a.75.75 0 0 1-1.142-.64z"/><path d="M7 21h10"/><rect width="20" height="14" x="2" y="3" rx="2"/></svg>
+      </div>
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80" alt="Montage Vidéo" class="w-full h-40 object-cover rounded-lg mb-4">
+      <h3 class="text-xl font-bold text-gray-900 mb-2">Montage Vidéo</h3>
+      <p class="text-gray-600 text-sm mb-4">Clips, reels, animation motion design et contenu vidéo engageant.</p>
+      <a href="#contact" class="bg-yellow-500 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-yellow-700 transition">Demandez un devis</a>
+    </div>
+
+    <div class="relative bg-white rounded-2xl pt-16 p-6 shadow-xl hover:scale-105 transition duration-300 text-center">
+      <div class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-white p-3 rounded-full shadow-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tags-icon lucide-tags"><path d="m15 5 6.3 6.3a2.4 2.4 0 0 1 0 3.4L17 19"/><path d="M9.586 5.586A2 2 0 0 0 8.172 5H3a1 1 0 0 0-1 1v5.172a2 2 0 0 0 .586 1.414L8.29 18.29a2.426 2.426 0 0 0 3.42 0l3.58-3.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="6.5" cy="9.5" r=".5" fill="currentColor"/></svg>
+      </div>
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80" alt="Conseil & Stratégie" class="w-full h-40 object-cover rounded-lg mb-4">
+      <h3 class="text-xl font-bold text-gray-900 mb-2">Conseil & Stratégie</h3>
+      <p class="text-gray-600 text-sm mb-4">Audit, accompagnement digital et stratégie de croissance personnalisée.</p>
+      <a href="#contact" class="bg-cyan-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-cyan-800 transition">Demandez un devis</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION DES temoignages -->
+<section id="temoignages" class="pt-24 py-16 bg-gray-900 text-white relative overflow-hidden">
+
+    <!-- Motifs SVG modernes en arrière-plan -->
+  <svg class="absolute top-0 left-0 w-105 h-105 text-green-200 opacity-5" fill="none" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="filter: blur(4px);">
+    <circle cx="100" cy="100" r="100" fill="currentColor" />
+  </svg>
+
+  <svg class="absolute bottom-25 right-45 w-15 h-15 text-indigo-300 opacity-5" fill="none" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="filter: blur(5px);">
+    <rect width="200" height="200" rx="40" fill="currentColor" />
+  </svg>
+
+  <svg class="absolute top-16 right-16 w-10 h-10 text-indigo-100 opacity-5" fill="none" v      <a href="#contact" class="bg-indigo-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-indigo-800 transition">Demandez un devis</a>
+iewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="filter: blur(3px);">
+    <path d="M50 0 L100 100 H0 Z" fill="currentColor"/>
+  </svg>
+
+  <svg class="absolute bottom-24 left-16 w-20 h-20 text-indigo-200 opacity-10" fill="none" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" style="filter: blur(3px);">
+    <circle cx="40" cy="40" r="30" stroke="currentColor" stroke-width="8"/>
+  </svg>
+
+  <div class="text-center mb-12">
+    <h2 class="text-4xl font-bold mb-4">Témoignages sur Zynode Technologies</h2>
+    <p class="text-gray-400 max-w-xl mx-auto">
+      Ils sont nombreux à nous faire confiance ! Vous aussi, vous pouvez le faire.
+    </p>
+  </div>
+  <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
+  
+    <!-- Témoignage 1 -->
+    <div class="bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition transform duration-300">
+      <div class="mb-4 flex items-center gap-4">
+        <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-gray-200">
+          <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?ixlib=rb-4.0.3&auto=format&fit=crop&w=64&q=80" alt="Jean Baptiste" class="w-full h-full object-cover" />
+        </div>
+        <h3 class="text-2xl font-semibold text-gray-900">Jean Baptiste</h3>
+      </div>
+      <p class="text-gray-400 text-sm">
+        Grâce à Zynode Technologies, j'ai pu moderniser ma boutique en ligne avec une solution rapide et efficace.
+      </p>
+    </div>
+  
+    <!-- Témoignage 2 -->
+    <div class="bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition transform duration-300">
+      <div class="mb-4 flex items-center gap-4">
+        <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-gray-200">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=64&q=80" alt="Fatoumata Diallo" class="w-full h-full object-cover" />
+        </div>
+        <h3 class="text-2xl font-semibold text-gray-900">Fatoumata Diallo</h3>
+      </div>
+      <p class="text-gray-400 text-sm">
+        Leur équipe a transformé notre application mobile avec professionnalisme et un vrai sens du détail.
+      </p>
+    </div>
+  
+    <!-- Témoignage 3 -->
+    <div class="bg-white p-6 rounded-2xl shadow-lg hover:scale-105 transition transform duration-300">
+      <div class="mb-4 flex items-center gap-4">
+        <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-gray-200">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=64&q=80" alt="Samuel Koffi" class="w-full h-full object-cover" />
+        </div>
+        <h3 class="text-2xl font-semibold text-gray-900">Samuel Koffi</h3>
+      </div>
+      <p class="text-gray-400 text-sm">
+        Un service client à l'écoute et des solutions adaptées qui ont vraiment boosté notre présence digitale.
+      </p>
+    </div>
+  
+  </div>
+</section>
+
+
+       
+<section id="propos" class="max-w-7xl mx-auto  py-24 px-6 overflow-hidden"> 
+  <!-- Titre et description -->
+  <p class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4"><span class="text-purple-600">Zynode</span>, L'innovation digitale à portée de main</p>
+<h2 class="text-indigo-600 font-semibold mb-2 text-sm sm:text-base">Des solutions technologiques sur-mesure pour votre entreprise</h2>
+<p class="text-gray-600 text-sm sm:text-base max-w-2xl mb-6">
+  Que vous souhaitiez développer une application mobile, créer un site web performant ou optimiser votre présence digitale, <strong>Zynode Technologies</strong> vous accompagne avec des services innovants, fiables et adaptés à vos objectifs. Profitez de technologies de pointe, d’une équipe experte dédiée et d’un accompagnement personnalisé à chaque étape. Notre 
+  <a href="#" class="text-indigo-600 font-medium hover:underline">support client réactif</a> et nos 
+  <a href="#" class="text-indigo-600 font-medium hover:underline">partenaires technologiques de confiance</a> sont là pour garantir votre succès. Découvrez nos solutions et donnez vie à vos projets avec 
+  <a href="#" class="text-indigo-600 font-medium hover:underline">Zynode Technologies</a>.
+</p>
+
+  <a href="#services" class = "bg-black text-white px-4 py-2 rounded-full text-sm sm:px-5 sm:text-base hover:bg-gray-700 transition  cursor-pointer">Decouvrir maintenant →</a>
+  <!-- Statistiques et carte témoignage -->
+  <div class="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-start">
+    <!-- Statistiques -->
+    <div class="space-y-6 sm:space-y-8">
+      <div class="flex">
+        <div class="w-1 h-10 sm:h-12 bg-purple-600 mr-3 sm:mr-4"></div>
+        <div>
+          <p class="text-xl sm:text-2xl font-bold text-gray-900">+30K</p>
+          <p class="text-gray-600 text-xs sm:text-sm">visiites sur zynode-tech chaque semaine</p>
+        </div>
+      </div>
+      <div class="flex">
+        <div class="w-1 h-10 sm:h-12 bg-purple-600 mr-3 sm:mr-4"></div>
+        <div>
+          <p class="text-xl sm:text-2xl font-bold text-gray-900">98 %</p>
+          <p class="text-gray-600 text-xs sm:text-sm">de taux de satisfaction client</p>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="md:col-span-2">
+      <div class="relative rounded-lg overflow-hidden shadow-lg">
+        <div class="w-full h-48 sm:h-64 object-cover">
+        
+          <div class="absolute inset-0 flex flex-col justify-center items-start  sm:p-6 text-white">
+            
+           <img src="{% static 'img/Zynode_Tech_SF.png' %}" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    
+  </div>
+</section>
+
+
+<section id="newsletter" class="py-24 px-4 sm:px-6 lg:px-12 bg-black relative overflow-hidden">
+  <!-- Décorations SVG discrètes -->
+  <svg class="absolute top-5 left-5 w-16 h-16 text-purple-700 opacity-20" fill="currentColor" viewBox="0 0 24 24" >
+    <circle cx="12" cy="12" r="10" />
+  </svg>
+  <svg class="absolute bottom-10 right-10 w-20 h-20 text-purple-500 opacity-15" fill="currentColor" viewBox="0 0 24 24" >
+    <rect x="4" y="4" width="16" height="16" rx="4" />
+  </svg>
+
+  <div class="max-w-3xl mx-auto px-5 text-center relative z-10">
+    <p class="text-purple-500 uppercase tracking-widest font-semibold mb-2 text-sm sm:text-base">
+      Rejoignez notre communauté
+    </p>
+    <h2 class="text-white text-2xl sm:text-3xl font-bold mb-3 leading-snug">
+      Inscrivez-vous à notre newsletter
+    </h2>
+    <p class="text-gray-400 text-sm sm:text-base mb-8">
+      Recevez les actualités, conseils et offres exclusives chaque semaine. Sans spam, désabonnement facile.
+    </p>
+
+    <form method="post" action="{% url 'acceuil' %}#newsletter" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-xl mx-auto animate-fadeIn">
+      {% csrf_token %}
+      
+      <input type="hidden" name="type_formulaire" value="#footer">
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Votre adresse email"
+        required
+        class="w-full sm:flex-grow bg-gray-900 border border-purple-600 rounded-full px-5 py-3 text-white placeholder-purple-400 text-base focus:outline-none focus:ring-2 focus:ring-purple-500 transition"
+      />
+      <button
+        type="submit"
+        name="newsletter_submit"
+        class="bg-purple-700 hover:from-purple-700 hover:to-purple-900 text-white font-semibold rounded-full px-8 py-3 text-base shadow-md transition-transform transform hover:scale-105 focus:outline-none  flex items-center cursor-pointer"
+      >
+        S’abonner
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send-horizontal-icon lucide-send-horizontal"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/><path d="M6 12h16"/></svg>
+      </button>
+    </form>
+
+    {% if messages %}
+    <div id="newsletter-message" class="mt-6 transition-all duration-500 opacity-0 translate-y-[-20px]">
+      {% for message in messages %}
+        {% if 'newsletter_submit' in message.tags %}
+          <div class="flex items-center gap-3 bg-green-300/20 text-green-600 px-5 py-3 rounded shadow font-medium">
+            <!-- Icône -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            {{ message }}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <style>
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.6s ease forwards;
+    }
+  </style>
+</section>
+
+
+<!-- FAQ Section -->
+<section id="faq" class="relative py-20 px-6 bg-gradient-to-br from-purple-50 via-white to-white overflow-hidden">
+
+  <!-- SVG BACKGROUND LAYER -->
+  <div class="absolute inset-0 -z-10 pointer-events-none">
+    <svg class="absolute bottom-10 right-10 w-32 h-32 sm:w-40 sm:h-40 text-gray-100 opacity-10 blur-sm" viewBox="0 0 100 100" fill="none">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+
+    <svg class="absolute top-10 right-1/4 w-56 h-56 sm:w-80 sm:h-80 text-gray-700 opacity-10 blur-3xl" viewBox="0 0 100 100" fill="none">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+
+    <svg class="absolute bottom-20 right-0 w-16 h-16 sm:w-20 sm:h-20 text-pink-200 opacity-20 blur" viewBox="0 0 100 100" fill="none">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+
+    <svg class="absolute top-20 left-10 w-32 h-32 sm:w-40 sm:h-40 text-purple-800 opacity-10 blur-sm" viewBox="0 0 100 100" fill="none">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+
+    <svg class="absolute bottom-10 left-20 w-16 h-16 sm:w-20 sm:h-20 text-gray-700 opacity-5 blur-3xl" viewBox="0 0 100 100" fill="none">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+
+    <svg class="absolute top-1/2 left-0 w-32 h-32 sm:w-40 sm:h-40 rounded-full text-pink-400 opacity-10 blur" viewBox="0 0 100 100" fill="none">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+  </div>
+      
+  <div class="max-w-6xl mx-auto">
+    
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-purple-800">Foire aux questions</h2>
+      <p class="mt-2 text-gray-600 max-w-2xl mx-auto text-base sm:text-lg">Retrouvez ici les réponses aux questions les plus fréquentes sur nos services et processus de travail.</p>
+    </div>
+
+    <!-- FAQ Items -->
+    <div class="space-y-6">
+      
+      <!-- Item -->
+      <div class="group bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl ">
+        <button onclick="toggleFaq('q1')" class="w-full flex justify-between items-center px-6 py-5 text-left focus:outline-none cursor-pointer">
+          <h3 class="font-semibold text-purple-700 text-lg group-hover:text-purple-800">Quels types de projets réalisez-vous ?</h3>
+          <span class="transition-transform duration-300 group-hover:rotate-180 text-purple-600">&#9660;</span>
+        </button>
+        <div id="q1" class="faq-content hidden px-6 pb-5 text-gray-600 text-sm">
+          Nous développons des sites web, des applications mobiles, des identités visuelles, et assurons le marketing digital de A à Z.
+        </div>
+      </div>
+
+      <!-- Item -->
+      <div class="group bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
+        <button onclick="toggleFaq('q2')" class="w-full flex justify-between items-center px-6 py-5 text-left focus:outline-none cursor-pointer">
+          <h3 class="font-semibold text-purple-700 text-lg group-hover:text-purple-800">Combien de temps prend un projet ?</h3>
+          <span class="transition-transform duration-300 group-hover:rotate-180 text-purple-600">&#9660;</span>
+        </button>
+        <div id="q2" class="faq-content hidden px-6 pb-5 text-gray-600 text-sm">
+          Tout dépend de sa complexité. Un site vitrine peut être livré en 1 à 2 semaines, une app mobile en 1 à 2 mois.
+        </div>
+      </div>
+
+      <!-- Item -->
+      <div class="group bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
+        <button onclick="toggleFaq('q3')" class="w-full flex justify-between items-center px-6 py-5 text-left focus:outline-none cursor-pointer">
+          <h3 class="font-semibold text-purple-700 text-lg group-hover:text-purple-800">Puis-je demander un devis gratuit ?</h3>
+          <span class="transition-transform duration-300 group-hover:rotate-180 text-purple-600">&#9660;</span>
+        </button>
+        <div id="q3" class="faq-content hidden px-6 pb-5 text-gray-600 text-sm">
+          Absolument ! Il suffit de nous contacter via le bouton "Demandez un devis" et on vous répond sous 24h.
+        </div>
+      </div>
+
+      <!-- Item -->
+      <div class="group bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
+        <button onclick="toggleFaq('q4')" class="w-full flex justify-between items-center px-6 py-5 text-left focus:outline-none cursor-pointer">
+          <h3 class="font-semibold text-purple-700 text-lg group-hover:text-purple-800">Travaillez-vous à l’international ?</h3>
+          <span class="transition-transform duration-300 group-hover:rotate-180 text-purple-600">&#9660;</span>
+        </button>
+        <div id="q4" class="faq-content hidden px-6 pb-5 text-gray-600 text-sm">
+          Oui, nous accompagnons des clients au Cameroun comme à l'étranger grâce à nos outils numériques.
+        </div>
+      </div>
+
+      <!-- Item -->
+      <div class="group bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
+        <button onclick="toggleFaq('q5')" class="w-full flex justify-between items-center px-6 py-5 text-left focus:outline-none cursor-pointer">
+          <h3 class="font-semibold text-purple-700 text-lg group-hover:text-purple-800">Proposez-vous un service de maintenance ?</h3>
+          <span class="transition-transform duration-300 group-hover:rotate-180 text-purple-600">&#9660;</span>
+        </button>
+        <div id="q5" class="faq-content hidden px-6 pb-5 text-gray-600 text-sm">
+          Oui, nous assurons le suivi, les mises à jour, la sécurité et les évolutions de vos projets digitaux.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SECTION CONTACT & FORMULAIRE DEVIS -->
+<section id="contact" class="relative bg-slate-400/10 py-24 px-4 sm:px-6 lg:px-12 overflow-hidden">
+
+  <!-- SVG en arrière-plan -->
+  <div class="absolute inset-0 -z-10 pointer-events-none">
+    <svg class="absolute bottom-10 right-10 w-32 h-32 sm:w-40 sm:h-40 text-gray-100 opacity-10 blur-sm" viewBox="0 0 100 100" fill="none">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+
+    <svg class="absolute top-10 right-1/4 w-56 h-56 sm:w-80 sm:h-80 text-gray-700 opacity-10 blur-3xl" viewBox="0 0 100 100" fill="none">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+
+    <svg class="absolute bottom-20 right-0 w-28 h-28 sm:w-40 sm:h-40 text-pink-400 opacity-20 blur" viewBox="0 0 100 100" fill="none">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+
+    <svg class="absolute top-24 left-10 w-32 h-32 sm:w-40 sm:h-40 text-gray-100 opacity-10 blur-sm" viewBox="0 0 100 100" fill="none">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+
+    <svg class="absolute bottom-10 left-1/4 w-20 h-20 sm:w-24 sm:h-24 text-gray-700 opacity-10 blur-3xl" viewBox="0 0 100 100" fill="none">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+
+    <svg class="absolute top-1/2 left-0 w-32 h-32 sm:w-40 sm:h-40 text-pink-400 opacity-20 blur" viewBox="0 0 100 100" fill="none">
+      <rect width="100" height="100" rx="20" fill="currentColor" />
+    </svg>
+  </div>
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+    <svg class="absolute top-5 left-5 w-16 h-16 text-purple-700 opacity-20" fill="currentColor" viewBox="0 0 24 24" >
+      <circle cx="12" cy="12" r="10" />
+    </svg>
+    <svg class="absolute bottom-10 right-10 w-20 h-20 text-purple-500 opacity-15" fill="currentColor" viewBox="0 0 24 24" >
+      <rect x="4" y="4" width="16" height="16" rx="4" />
+    </svg>
+  
+    <!-- TEXTE À GAUCHE -->
+    <div class="space-y-6 text-center md:text-left">
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-purple-700 leading-tight bg-purple-600/10 rounded-2xl p-3 text-center">
+        Parlons de votre projet
+      </h2>
+      <p class="text-gray-700 text-base sm:text-lg leading-relaxed">
+        Vous avez une idée ou un besoin ? Chez <strong>Zynode Technologies</strong>, nous vous aidons à transformer vos idées en solutions digitales durables.
+        <span class="text-green-400 font-semibold">Recevez un devis gratuit sous 24h.</span>
+      </p>
+       <!-- Réseaux sociaux -->
+      <div class="flex gap-4 text-gray-500 text-2xl sm:text-4xl mb-4">
+        <a href="#" class="hover:text-purple-400 transition"><i class="ri-facebook-circle-fill"></i></a>
+        <a href="#" class="hover:text-purple-400 transition"><i class="ri-instagram-fill"></i></a>
+        <a href="#" class="hover:text-purple-400 transition"><i class="ri-twitter-x-line"></i></a>
+        <a href="#" class="hover:text-purple-400 transition"><i class="ri-tiktok-fill"></i></a>
+        <a href="#" class="hover:text-purple-400 transition"><i class="ri-youtube-fill"></i></a>
+      </div>
+
+      <hr class="border-purple-700/20 border-2">
+      <ul class="text-gray-600 text-sm sm:text-base space-y-2">
+        <li class="flex items-center gap-3">
+          <!-- Mail Icon -->
+            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 4h16v16H4z" stroke="none"/>
+              <path d="M4 4l8 8 8-8" />
+            </svg>
+            contact@zynode.com
+
+        </li>
+        <li class="flex items-center gap-3">
+            <!-- Phone Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-purple-600" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone-call-icon lucide-phone-call"><path d="M13 2a9 9 0 0 1 9 9"/><path d="M13 6a5 5 0 0 1 5 5"/><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+            +237 6 XX XX XX XX
+
+        </li>
+        <li class="flex items-center gap-3">
+          <!-- Map Icon -->
+            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Douala, Cameroun
+        </li>
+      </ul>
+    </div>
+
+
+    <!-- FORMULAIRE À DROITE -->
+    <form id="contactForm" method="post" action="{% url 'acceuil' %}#contact" class="bg-white p-6 sm:p-8 rounded-2xl shadow-xl w-full space-y-6 ">
+      {% csrf_token %}
+      <input type="hidden" name="type_formulaire" value="devis">
+
+      <h2 class="text-2xl sm:text-3xl font-bold text-center text-purple-700 mb-5">Demande de devis</h2>
+
+      <!-- Nom -->
+      <div class="relative">
+        <div class="absolute left-1 top-1 w-8 h-8 flex items-center justify-center rounded-lg ">
+          <!-- User Icon -->
+          <svg class="w-5 h-5 text-purple-600/20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="7" r="4" />
+            <path d="M5.5 21a9 9 0 0 1 13 0" />
+          </svg>
+        </div>
+        <input type="text" name="nom" placeholder="Nom complet"
+          class="pl-14 py-2 w-full border-purple-600/20 border-2 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none text-sm text-gray-700">
+      </div>
+
+      <!-- Email -->
+      <div class="relative">
+        <div class="absolute left-1 top-1 w-8 h-8 flex items-center justify-center rounded-lg ">
+          <!-- At icon -->
+          <svg class="w-5 h-5 text-purple-600/20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" />
+          </svg>
+        </div>
+        <input type="email" name="email" placeholder="Adresse email"
+          class="pl-14 py-2 w-full border-purple-600/20 border-2  rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none text-sm text-gray-700">
+      </div>
+
+      <!-- Service -->
+      <div class="relative">
+        <div class="absolute left-1 top-1 w-8 h-8 flex items-center justify-center rounded-lg ">
+          <!-- Briefcase -->
+          <svg class="w-5 h-5 text-purple-600/20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+            <path d="M16 3h-8v4h8V3z" />
+          </svg>
+        </div>
+        <select id="service" name="service"
+          class="pl-14 py-2 w-full  border-purple-600/20 border-2  rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none text-sm text-gray-700">
+          <option value="" disabled selected hidden>-- Sélectionnez un service --</option>
+          <option value="developpement">Développement web & mobile</option>
+          <option value="design">UI/UX Design</option>
+          <option value="motion_design">Motion Design</option>
+          <option value="marketing">Marketing digital</option>
+          <option value="seo">Référencement SEO</option>
+          <option value="design_graphique">Design Graphique</option>
+          <option value="montage_video">Montage Vidéo</option>
+        </select>
+      </div>
+      <!-- Message -->
+      <div class="relative">
+        <div class="absolute left-1 top-1 w-8 h-8 flex items-center justify-center rounded-lg">
+          <!-- Message icon -->
+          <svg class="w-5 h-5 text-purple-600/20 " fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 15a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h4l3 3 3-3h8z" />
+          </svg>
+        </div>
+        <textarea name="message" placeholder="Votre message..."
+          class="pl-14 py-2 w-full border-purple-600/20 border-2  rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none text-sm text-gray-700 resize-none h-28"></textarea>
+      </div>
+      <!-- Erreur JS -->
+      <div id="errorMessage" class="hidden mt-4">
+        <div class="bg-red-100 text-red-800 text-sm px-4 py-2 rounded shadow animate-error flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 9v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" />
+          </svg>
+          <span id="errorText"></span>
+        </div>
+      </div>
+      <!-- Bouton -->
+      <button type="submit"
+        name="devis_submit"
+        class="w-full bg-purple-700 hover:bg-purple-800 text-white py-3 px-4 rounded-lg font-semibold transition text-sm sm:text-base cursor-pointer">
+        Envoyer la demande
+      </button>
+      <a href="{% url 'simuler_devis' %}" class="max-w-full flex-col justify-center items-center bg-purple-700 hover:bg-purple-800 text-white py-3 px-4 rounded-lg font-semibold transition text-sm sm:text-base cursor-pointer">
+       Simuler le cout de mon projet
+      </a>
+        <!-- Message de confirmation -->
+      <div id="successBox" class="hidden flex items-center gap-2 text-green-700 bg-green-100 border border-green-200 rounded-md px-4 py-3 mt-4 transition-all duration-300 ease-in-out">
+        <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M5 13l4 4L19 7" />
+        </svg>
+        <span id="successText">Votre demande a été envoyée !</span>
+      </div>
+
+    </form>
+    <div id="devisAlert" class="hidden mt-4 transition duration-500 ease-in-out transform"></div>
+
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById('contactForm');
+        const errorBox = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+        const successBox = document.getElementById('successBox');
+    
+        form.addEventListener('submit', function (e) {
+          const nom = form.querySelector('[name="nom"]').value.trim();
+          const email = form.querySelector('[name="email"]').value.trim();
+          const service = form.querySelector('[name="service"]').value.trim();
+          const message = form.querySelector('[name="message"]').value.trim();
+    
+          const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    
+          let hasError = false;
+    
+          if (!nom || !email || !service || !message) {
+            errorText.textContent = "Tous les champs sont obligatoires.";
+            hasError = true;
+          } else if (!emailRegex.test(email)) {
+            errorText.textContent = "Adresse email invalide.";
+            hasError = true;
+          }
+    
+          if (hasError) {
+            e.preventDefault();
+            errorBox.classList.remove("hidden");
+            errorBox.classList.remove("animate-error");
+            void errorBox.offsetWidth;
+            errorBox.classList.add("animate-error");
+          } else {
+            errorBox.classList.add("hidden");
+    
+            // Afficher message de succès
+            successBox.classList.remove("hidden");
+            successBox.classList.add("animate-success");
+    
+            // Masquer après 4 secondes
+            setTimeout(() => {
+              successBox.classList.add("hidden");
+            }, 4000);
+          }
+        });
+      });
+    </script>
+    
+
+    <style>
+      /* Animation commune de fadeInUp */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    
+      /* Appliqué aux messages d'erreur */
+      .animate-error {
+        animation: fadeInUp 0.4s ease-out;
+      }
+    
+      /* Appliqué aux messages de succès */
+      .animate-success {
+        animation: fadeInUp 0.4s ease-out;
+      }
+    </style>
+    
+        
+  </div>
+  
+    
+    
+</section>
+
+
+<script>
+  function toggleFaq(id) {
+    const content = document.getElementById(id);
+    const icon = content.previousElementSibling.querySelector('.faq-icon');
+    content.classList.toggle('hidden');
+    icon.classList.toggle('rotate-180');
+  }
+</script>
+
+
+{% endblock %}

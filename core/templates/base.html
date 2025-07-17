@@ -1,0 +1,261 @@
+<!-- templates/base.html -->
+
+{% load tailwind_tags %}
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="prefetch" href="{% url 'acceuil' %}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="{% static 'img/zynode.png' %}">
+  <title>Zynode Technologies</title>
+  {% tailwind_css %}
+
+  
+  <!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+
+
+
+<body class="font-[Poppins] scroll-smooth">
+<!-- HEADER MODERNE -->
+<header class="w-full fixed top-0 z-50 bg-black shadow-lg">
+  <style>
+  </style>
+  
+  
+  <nav class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+    <!-- Logo -->
+    <a href="/" class="text-2xl font-extrabold tracking-wide text-white flex items-center gap-2">
+      <i class="ri-flashlight-fill text-purple-500 text-3xl"></i> Zynode Tech
+    </a>
+
+    <!-- Menu Desktop -->
+    <ul class="hidden md:flex gap-6 text-sm text-white font-semibold">
+      <li><a href="{% url 'acceuil' %}#acceuil" class="nav-link flex items-center gap-2 hover:text-purple-400 transition"><i class="ri-home-line"></i> Accueil</a></li>
+      <li><a href="{% url 'acceuil' %}#services" class="nav-link flex items-center gap-2 hover:text-purple-400 transition"><i class="ri-briefcase-line"></i> Services</a></li>
+      <li><a href="{% url 'acceuil' %}#temoignages" class="nav-link flex items-center gap-2 hover:text-purple-400 transition"><i class="ri-chat-3-line"></i> Témoignages</a></li>
+      <li><a href="{% url 'acceuil' %}#propos" class="nav-link flex items-center gap-2 hover:text-purple-400 transition"><i class="ri-information-line"></i> À propos</a></li>
+      <li><a href="{% url 'acceuil' %}#newsletter" class="nav-link flex items-center gap-2 hover:text-purple-400 transition"><i class="ri-mail-line"></i> Newsletter</a></li>
+      <li><a href="{% url 'acceuil' %}#faq" class="nav-link flex items-center gap-2 hover:text-purple-400 transition"><i class="ri-question-line"></i> FAQ</a></li>
+      <li><a href="{% url 'acceuil' %}#contact" class="nav-link flex items-center gap-2 hover:text-purple-400 transition"><i class="ri-phone-line"></i> Contact</a></li>
+    </ul>
+
+    <!-- Burger -->
+    <button id="menu-toggle" class="md:hidden text-white text-3xl focus:outline-none">
+      <i class="ri-menu-line"></i>
+    </button>
+  </nav>
+
+  <!-- Menu Mobile -->
+  <div id="mobile-menu" class="md:hidden hidden px-6 pb-4 text-white animate-fade-down">
+    <ul class="flex flex-col gap-4">
+      <li><a href="{% url 'acceuil' %}#acceuil" class="mobile-link block py-2 border-b border-white/10"><i class="ri-home-line mr-2"></i>Accueil</a></li>
+      <li><a href="{% url 'acceuil' %}#services" class="mobile-link block py-2 border-b border-white/10"><i class="ri-briefcase-line mr-2"></i>Services</a></li>
+      <li><a href="{% url 'acceuil' %}#temoignages" class="mobile-link block py-2 border-b border-white/10"><i class="ri-chat-3-line mr-2"></i>Témoignages</a></li>
+      <li><a href="{% url 'acceuil' %}#propos" class="mobile-link block py-2 border-b border-white/10"><i class="ri-information-line mr-2"></i>À propos</a></li>
+      <li><a href="{% url 'acceuil' %}#newsletter" class="mobile-link block py-2 border-b border-white/10"><i class="ri-mail-line mr-2"></i>Newsletter</a></li>
+      <li><a href="{% url 'acceuil' %}#faq" class="mobile-link block py-2 border-b border-white/10"><i class="ri-question-line mr-2"></i>FAQ</a></li>
+      <li><a href="{% url 'acceuil' %}#contact" class="mobile-link block py-2"><i class="ri-phone-line mr-2"></i>Contact</a></li>
+    </ul>
+  </div>
+
+
+
+
+</header>
+
+
+<style>
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-down {
+    animation: fadeDown 0.4s ease-out;
+  }
+
+  .nav-link.text-purple-400 {
+    font-weight: bold;
+  }
+</style>
+
+
+
+  <!-- CONTENU DES PAGES -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+
+  <!-- FOOTER RESPONSIVE ET MODERNE -->
+<footer id="footer" class="bg-black text-gray-300 pt-12 pb-6 mt-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12">
+
+    <!-- Bloc présentation -->
+    <div>
+      <h4 class="text-xl sm:text-2xl font-bold text-white mb-3">Zynode Technologies</h4>
+      <p class="text-sm sm:text-base text-gray-400 leading-relaxed">
+        🚀 Solutions digitales pour entreprises ambitieuses : design graphique, développement web & mobile, marketing digital.
+      </p>
+      <a href="{% url 'acceuil' %}#contact" class="inline-block mt-4 bg-purple-600 hover:bg-purple-700 text-white text-sm sm:text-base px-5 py-2 rounded-full font-medium transition shadow-md">
+        📬 Demandez un devis
+      </a>
+    </div>
+
+    <!-- Bloc navigation -->
+    <div>
+      <h4 class="text-xl sm:text-2xl font-semibold text-white mb-3">Navigation</h4>
+      <ul class="space-y-2 text-sm sm:text-base text-gray-400">
+        <li><a href="{% url 'acceuil' %}#acceuil" class="flex items-center gap-2 hover:text-white transition"><i class="ri-home-4-line text-lg"></i> Accueil</a></li>
+        <li><a href="{% url 'acceuil' %}#services" class="flex items-center gap-2 hover:text-white transition"><i class="ri-settings-3-line text-lg"></i> Services</a></li>
+        <li><a href="{% url 'acceuil' %}#faq" class="flex items-center gap-2 hover:text-white transition"><i class="ri-question-line text-lg"></i> FAQ</a></li>
+        <li><a href="{% url 'acceuil' %}#propos" class="flex items-center gap-2 hover:text-white transition"><i class="ri-mail-line text-lg"></i> A propos</a></li>
+      </ul>
+    </div>
+
+    <!-- Bloc contact + newsletter -->
+    <div>
+      <h4 class="text-xl sm:text-2xl font-semibold text-white mb-3">Contact</h4>
+      <p class="text-sm sm:text-base flex items-center gap-2 mb-2"><i class="ri-mail-send-line text-purple-400"></i> contact@zynode.com</p>
+      <p class="text-sm sm:text-base flex items-center gap-2 mb-2"><i class="ri-phone-line text-purple-400"></i> +237 6 XX XX XX XX</p>
+      <p class="text-sm sm:text-base flex items-center gap-2 mb-4"><i class="ri-earth-line text-purple-400"></i> www.zynode-tech.com</p>
+
+      <!-- Réseaux sociaux -->
+      <div class="flex gap-4 text-white text-xl sm:text-2xl mb-4">
+        <a href="#" class="hover:text-purple-400 transition"><i class="ri-facebook-circle-fill"></i></a>
+        <a href="#" class="hover:text-purple-400 transition"><i class="ri-instagram-fill"></i></a>
+        <a href="#" class="hover:text-purple-400 transition"><i class="ri-twitter-x-line"></i></a>
+        <a href="#" class="hover:text-purple-400 transition"><i class="ri-tiktok-fill"></i></a>
+        <a href="#" class="hover:text-purple-400 transition"><i class="ri-youtube-fill"></i></a>
+      </div>
+
+      <!-- Newsletter footer -->
+
+      <form method="post" action="{% url 'acceuil' %}#footer" class="space-y-3 sm:space-y-0 sm:flex sm:items-center sm:gap-2 max-w-md">
+        {% csrf_token %}
+
+        <input type="hidden" name="type_formulaire" value="#newsletter">
+    
+        <input type="email" name="email" placeholder="Votre email" required
+          class="min-w-0 w-full bg-gray-800 px-4 py-2 text-sm text-white placeholder-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600 transition-all duration-300" />
+
+        <button
+          name="newsletter_footer"
+          class="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 px-5 py-2 rounded-lg text-sm font-semibold text-white transition cursor-pointer">
+          S’abonner
+        </button>
+        
+      </form>
+      
+      {% if messages %}
+      <div id="newsletter-footer-message" class="mt-4 opacity-100 animate-fade-in transition-all duration-500">
+        {% for message in messages %}
+          {% if 'newsletter_footer' in message.tags %}
+            <div class="flex items-center gap-3 bg-green-300/20 text-green-600 px-5 py-3 rounded shadow font-medium">
+              <!-- Icône -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              {{ message }}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <!-- Mentions légales -->
+  <div class="mt-12 border-t border-gray-700 pt-4 text-center text-sm sm:text-base text-gray-500">
+    <a href="#" class="hover:underline hover:text-white">Mentions légales</a> | 
+    <a href="#" class="hover:underline hover:text-white">Politique de confidentialité</a>
+  </div>
+
+  <div class="text-center text-xs sm:text-sm mt-2 text-gray-500">
+    © 2025 Zynode Technologies. Tous droits réservés.
+  </div>
+</footer>
+<style>
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out;
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const msg = document.getElementById("newsletter-footer-message");
+    if (msg) {
+      setTimeout(() => {
+        msg.classList.add("opacity-0", "transition-opacity", "duration-700");
+        setTimeout(() => msg.remove(), 1000); // Supprime après disparition
+      }, 4000); // Disparition après 4s
+    }
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggleBtn = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const links = document.querySelectorAll('#mobile-menu .mobile-link');
+
+    // Toggle menu au clic sur le bouton
+    toggleBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Cacher le menu après clic sur un lien
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+  });
+</script>
+
+<style>
+  #mobile-menu {
+  transition: all 0.3s ease;
+}
+
+</style>
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const msg = document.getElementById("newsletter-message");
+    if (msg) {
+      // Animation d'apparition
+      setTimeout(() => {
+        msg.classList.remove("opacity-0", "translate-y-[-20px]");
+        msg.classList.add("opacity-100", "translate-y-0");
+      }, 100);
+
+      // Disparition après 2s
+      setTimeout(() => {
+        msg.classList.remove("opacity-100", "translate-y-0");
+        msg.classList.add("opacity-0", "translate-y-[-20px]");
+      }, 4000);
+    }
+  });
+</script> 
+
+
+</body>
+</html>

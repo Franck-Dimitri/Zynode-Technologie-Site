@@ -1,0 +1,114 @@
+{% load tailwind_tags %}
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zynode Technologies</title>
+    {% tailwind_css %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="prefetch" href="{% url 'acceuil' %}">
+</head>
+<body class="font-sans bg-black">
+<section id="hero-welcome" class="min-h-screen flex flex-col justify-center items-center px-6 py-16 bg-[#0f0f0f] text-white relative overflow-hidden">
+
+  <!-- Motifs techno floutés -->
+  <div class="absolute inset-0 z-0 pointer-events-none">
+    <div class="absolute top-0 left-0 w-72 h-72 bg-purple-600 rounded-full blur-3xl opacity-30"></div>
+    <div class="absolute bottom-0 right-0 w-64 h-64 bg-purple-400/10 rotate-45 blur-xl border border-purple-500/20"></div>
+    <svg class="absolute inset-0 w-full h-full opacity-5" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <defs>
+        <pattern id="techPattern" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+          <path d="M0 0 L10 10 M10 0 L0 10" stroke="#ffffff22" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#techPattern)" />
+    </svg>
+  </div>
+
+  <!-- Contenu -->
+  <div class="z-10 text-center px-4 max-w-md sm:max-w-2xl w-full">
+    <h1 class="text-4xl sm:text-6xl font-extrabold leading-tight mb-6 break-words">
+      Connect the Future
+    </h1>
+    <p class="text-lg sm:text-xl text-white/80 mb-8 leading-relaxed">
+      <i class="ri-flashlight-fill text-purple-400 pr-2"></i>
+      Zynode Technologies propulse votre présence digitale : design, web, mobile & marketing.
+    </p>
+    <a href="{% url 'acceuil' %}" id="start-button"
+       class="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-8 sm:py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-full font-semibold text-base sm:text-lg transition transform hover:scale-105 w-full max-w-xs mx-auto">
+      Commencer <i class="ri-arrow-right-line text-xl"></i>
+    </a>
+  </div>
+</section>
+
+
+      <style>
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      
+        .animate-fade-in-up {
+          animation: fadeInUp 0.8s ease-out;
+        }
+      </style>
+            
+      
+      <style>
+        @keyframes fade-in-up {
+          from { opacity: 0; transform: translateY(40px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      
+        .animate-fade-in-up {
+          animation: fade-in-up 0.8s ease-out both;
+        }
+      
+        @keyframes slide-out-left {
+          to {
+            transform: translateX(-100vw);
+            opacity: 0;
+          }
+        }
+      
+        .slide-out-left {
+          animation: slide-out-left 0.5s ease-in forwards;
+        }
+      </style>
+      
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          const btn = document.getElementById('start-button');
+          const section = document.getElementById('hero-welcome');
+      
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            section.classList.add('slide-out-left');
+            setTimeout(() => {
+              window.location.href = btn.getAttribute('href');
+            }, 500);
+          });
+        });
+      </script>
+
+<script>
+  document.getElementById("start-button").addEventListener("click", function (e) {
+    e.preventDefault();
+    this.innerHTML = 'Chargement...';
+    window.location.href = "{% url 'acceuil' %}";
+  });
+</script>
+
+</body>
+</html>
+

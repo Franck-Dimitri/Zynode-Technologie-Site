@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load form_filters %}
+{% block content %}
+<section id="acceuil" class="pt-24 min-h-screen px-6 lg:px-32 py-16 relative overflow-hidden bg-white">
+
+  <!-- SVG décoratifs -->
+  <svg class="absolute bottom-30 right-20 w-40 h-40 text-gray-100 opacity-10 blur-sm" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="20" fill="currentColor" /></svg>
+  <svg class="absolute top-10 right-40 w-80 h-80 text-gray-700 opacity-10 blur-2xl" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="20" fill="currentColor" /></svg>
+  <svg class="absolute bottom-50 right-0 w-40 h-40 text-pink-400 opacity-20 blur" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="20" fill="currentColor" /></svg>
+  <svg class="absolute top-30 left-20 w-40 h-40 text-gray-100 opacity-10 blur-sm" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="20" fill="currentColor" /></svg>
+  <svg class="absolute bottom-10 left-40 w-80 h-80 text-gray-700 opacity-10 blur-2xl" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="20" fill="currentColor" /></svg>
+  <svg class="absolute top-50 left-0 w-40 h-40 text-pink-400 opacity-20 blur" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="20" fill="currentColor" /></svg>
+
+  <!-- Titre -->
+  <div class="max-w-7xl mx-auto text-center mb-16 flex items-center">
+    <h2 class="text-4xl md:text-5xl font-bold text-purple-900">Simulez votre devis et obtenez une estimation du coût de votre projet</h2>
+  </div>
+
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-3 gap-12">
+    <!-- BLoc 2 formulaire -->
+    <div class="lg:col-span-2">
+      <div class="bg-white rounded-3xl shadow-xl p-10">
+        <!-- Titre -->
+        <div class="mb-10 items-center flex justify-center">
+          <h2 class="text-3xl font-bold text-purple-700 mb-2">Décrivez votre projet</h2>
+          <p class="text-gray-500">Remplissez ce formulaire pour obtenir un devis clair et personnalisé.</p>
+        </div>
+        <form action="" method="post">
+          <h3>Contact</h3>
+          <div>
+            <input type="text" name="nom" placeholder="votre nom" required>
+            <input type="email" name="email" placeholder="votre email" required>
+          </div>
+            <h3>Service souhaité</h3>
+            <select id="service" name="service"
+              class="pl-14 py-2 w-full  border-purple-600/20 border-2  rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none text-sm text-gray-700">
+              <option value="" disabled selected hidden>-- Sélectionnez un service --</option>
+              <option value="developpement">Développement web & mobile</option>
+              <option value="design">UI/UX Design</option>
+              <option value="motion_design">Motion Design</option>
+              <option value="marketing">Marketing digital</option>
+              <option value="seo">Référencement SEO</option>
+              <option value="design_graphique">Design Graphique</option>
+              <option value="montage_video">Montage Vidéo</option>
+            </select>
+            
+          <div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
