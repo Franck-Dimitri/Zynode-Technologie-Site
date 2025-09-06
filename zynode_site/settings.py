@@ -26,10 +26,10 @@ SECRET_KEY = 'django-insecure-15#yo(3yp@$m07k8f@_ri-(-3)7r^s%_gms+yv0t!-3&+#^bdh
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', "127.0.0.1"]
+ALLOWED_HOSTS = ['*']
 # settings.py
 CSRF_TRUSTED_ORIGINS = [
-        
+    'https://0ca9a753d3bc.ngrok-free.app'
 ]
 
 

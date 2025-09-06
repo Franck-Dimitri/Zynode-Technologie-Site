@@ -16,12 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin # type: ignore
 from django.urls import path, include # type: ignore
-from core.views import home, acceuil, simuler_devis, simuler_devis_test
-
+from core.views import home, acceuil, dev_web, dev_mobile, simuler_devis_test
 urlpatterns = [
     path('', home),
     path('acceuil/', acceuil, name='acceuil'),
-    path('simuler_devis/', simuler_devis, name='simuler_devis'),
+    path('dev_web/', dev_web, name='dev_web'),
+    path('dev_mobile/', dev_mobile, name='dev_mobile'),
     path('simuler_devis_test/', simuler_devis_test, name='simuler_devis_test')
 
 ]

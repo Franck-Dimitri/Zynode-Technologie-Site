@@ -18,8 +18,17 @@ import os
 def home(request):
     return render(request, 'home.html')
 
-def simuler_devis(request):
-    return render(request, 'simuler_devis.html')
+def dev_web(request):
+    return render(request, 'dev_web.html')
+
+def dev_mobile(request):
+    return render(request, 'dev_mobile.html')
+
+def dev_web(request):
+    return render(request, 'dev_web.html')
+
+def dev_web(request):
+    return render(request, 'dev_web.html')
 
 def simuler_devis_test(request):
     return render(request, 'simuler_devis_test.html')
